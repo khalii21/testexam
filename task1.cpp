@@ -7,6 +7,24 @@ struct ITrait
   virtual ~ITrait() = default;
 };
 
+struct Counter : ITrait
+{
+  Counter()
+  {
+    k_ = 0;
+  }
+  void operator()(int a) override
+  {
+    k_++;
+  }
+  size_t operator()() const override
+  {
+    return k_;
+  }
+  private:
+    size_t k_;
+};
+
 struct SumAfter : ITrait
 {
   SumAfter()
@@ -44,10 +62,22 @@ struct SumAfter : ITrait
 int main()
 {
   int a = 0;
+  Counter c;
   SumAfter sa;
-  while (std::cin >> a)
+  while ((std::cin >> a) && (a != 0))
   {
     sa(a);
+    c(a);
+  }
+  if ((c() == 0))
+  {
+    std::cerr << "Empty sequence" << "\n";
+    return 2;
+  }
+  if (std::cin.fail())
+  {
+    std::cerr << "Bad input" << "\n";
+    return 1;
   }
   std::cout << "SUMAFTER = " << sa() << "\n";
 }
